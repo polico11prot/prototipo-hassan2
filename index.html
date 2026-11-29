@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nutriendo por el bienestar</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    body {
+      margin: 0;
+      background-color: #f6f4f5;
+      color: #1f2933;
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, #4a1223, #6b1d35);
+      color: #ffffff;
+      padding: 2rem 1rem;
+      text-align: center;
+      border-bottom: 4px solid #d99b52;
+    }
+    header h1 {
+      margin: 0 0 0.4rem;
+      font-size: 2rem;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 650px;
+      color: #f9eef1;
+    }
+    .contenedor {
+      max-width: 920px;
+      margin: 1.8rem auto;
+      padding: 0 1rem;
+    }
+    .menu-vino {
+      background: linear-gradient(145deg, #6b1d35, #4a1223);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 1.6rem;
+      box-shadow: 0 6px 20px rgba(74, 18, 35, 0.25);
+    }
+    .menu-vino h2 {
+      margin: 0 0 0.3rem;
+      font-size: 1.35rem;
+    }
+    .menu-vino p {
+      margin: 0 0 1rem;
+      color: #f3dce2;
+      font-size: 0.95rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: #fbeff2;
+      font-size: 0.92rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      background-color: #ffffff;
+      color: #1f2933;
+    }
+    button {
+      margin-top: 1.3rem;
+      width: 100%;
+      padding: 0.9rem;
+      background-color: #d99b52;
+      color: #2b0a14;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e6aa63;
+    }
+    .tarjeta {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 1.6rem;
+      margin-top: 1.6rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+    .etiqueta {
+      display: inline-block;
+      background-color: #f9eef1;
+      color: #6b1d35;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-right: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .caja-verde {
+      background-color: #f4fbf8;
+      border-left: 4px solid #1b6b50;
+      padding: 1rem;
+      border-radius: 6px;
+    }
+    .caja-alerta {
+      background-color: #fff8f7;
+      border-left: 4px solid #b84a39;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+    }
+    .receta {
+      border: 1px solid #d9e2ec;
+      border-top: 4px solid #6b1d35;
+      border-radius: 10px;
+      padding: 1.1rem;
+      background-color: #ffffff;
+    }
+    .receta h4 {
+      margin: 0 0 0.5rem;
+      color: #4a1223;
+      font-size: 1.1rem;
+    }
+    .beneficio {
+      background-color: #e8f5f0;
+      color: #124936;
+      padding: 0.6rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      margin-top: 0.7rem;
+    }
+    ul {
+      padding-left: 1.2rem;
+      margin: 0.4rem 0;
+    }
+    li {
+      margin-bottom: 0.35rem;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #616e7c;
+      padding: 1.5rem 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Nutriendo por el bienestar</h1>
+    <p>Alimentos locales y recetas saludables de las 8 regiones de Oaxaca para diabetes e hipertensión</p>
+  </header>
+
+  <main class="contenedor">
+    <section class="menu-vino">
+      <h2>Configura tu plan regional</h2>
+      <p>Ingresa tu nombre, diagnóstico y región de Oaxaca para consultar tus alimentos y recetas:</p>
+      <div class="grid-3">
+        <div>
+          <label for="nom">Tu nombre</label>
+          <input type="text" id="nom" placeholder="Ej. Juana Martínez" />
+        </div>
+        <div>
+          <label for="con">Diagnóstico</label>
+          <select id="con">
+            <option value="diabetes">Diabetes</option>
+            <option value="hipertension">Hipertensión</option>
+            <option value="ambas">Diabetes e Hipertensión</option>
+          </select>
+        </div>
+        <div>
+          <label for="reg">Región de Oaxaca</label>
+          <select id="reg">
+            <option value="valles">Valles Centrales</option>
+            <option value="mixteca">Mixteca</option>
+            <option value="istmo">Istmo</option>
+            <option value="costa">Costa</option>
+            <option value="papaloapan">Cuenca del Papaloapan</option>
+            <option value="canada">Cañada</option>
+            <option value="sierra_norte">Sierra Norte (Juárez)</option>
+            <option value="sierra_sur">Sierra Sur</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" id="btn-generar">Ver alimentos y recetas de mi región</button>
+    </section>
+
+    <section id="res" class="tarjeta" style="display: none;"></section>
+  </main>
+
+  <footer>
+    <p>Nutriendo por el bienestar — Guía educativa comunitaria en Oaxaca.</p>
+    <p>This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.</p>
+  </footer>
+
+  <script>
+    const DATOS_OAXACA = {
+      valles: {
+        nombre: "Valles Centrales",
+        alimentos: [
+          "Chepil, quintoniles, pápalo y verdolagas (ricos en fibra y potasio)",
+          "Nopal, flor de calabaza y guías de calabaza",
+          "Frijol negro de la olla sin manteca",
+          "Chayote, ejotes y pepitas de calabaza sin sal"
+        ],
+        evitar: [
+          "Tasajo y cecina enchilada en exceso (muy altos en sodio)",
+          "Asiento de puerco y quesillo en grandes cantidades",
+          "Pan de yema, chocolate de agua endulzado y nieves"
+        ],
+        recetas: [
+          {
+            titulo: "Sopa de Guías con Chepil y Flor de Calabaza",
+            ingredientes: "2 tazas de guías de calabaza tiernas, 1 taza de flor de calabaza, 1/2 taza de chepil, 1/2 elote en rodajas delgadas, ajo, cebolla y 1 litro de agua.",
+            pasos: "Hierve el elote con ajo y cebolla durante 10 minutos; agrega las guías 5 minutos y al final el chepil y la flor de calabaza 3 minutos sin sal.",
+            beneficio: "Aporta fibra soluble que frena la absorción de azúcar y potasio natural sin sodio añadido."
+          },
+          {
+            titulo: "Memelas de Nopal Asado con Frijol Negro",
+            ingredientes: "2 pencas medianas de nopal, 1/2 taza de frijol negro molido sin manteca, pico de gallo (jitomate, cebolla, cilantro, limón) y 1/4 de aguacate.",
+            pasos: "Asa los nopales en el comal por ambos lados, unta el frijol caliente encima y cubre con el pico de gallo y rebanadas de aguacate.",
+            beneficio: "Sustituye la masa frita por nopal, evitando picos de glucosa después de comer."
+          }
+        ]
+      },
+      mixteca: {
+        nombre: "Mixteca",
+        alimentos: [
+          "Nopales, xoconostle y tunas (en porción controlada)",
+          "Quelites de milpa, verdolagas y hierba mora",
+          "Frijol ayocote, habas y lentejas",
+          "Chilacayote y amaranto natural tostado sin miel"
+        ],
+        evitar: [
+          "Chito (carne seca salada) y chorizo",
+          "Mole con exceso de azúcar o manteca",
+          "Totopos fritos y exceso de tortillas"
+        ],
+        recetas: [
+          {
+            titulo: "Quelites Mixtecos con Frijol Ayocote y Xoconostle",
+            ingredientes: "2 tazas de verdolagas o quintoniles, 1/2 taza de frijol ayocote cocido, 1 xoconostle picado sin semillas, 2 jitomates asados y 1 diente de ajo.",
+            pasos: "Licúa el jitomate asado con el ajo y cocina en cazuela con los quelites, el xoconostle y los frijoles durante 8 minutos.",
+            beneficio: "El xoconostle y el frijol ayocote frenan la subida de glucosa y aportan magnesio."
+          },
+          {
+            titulo: "Ensalada Tibia de Chilacayote y Habas al Epazote",
+            ingredientes: "1 taza de chilacayote tierno en cubos, 1/2 taza de habas verdes peladas, epazote fresco picado, cebolla fileteada y jugo de limón.",
+            pasos: "Cuece al vapor el chilacayote y las habas por 12 minutos; mezcla en caliente con epazote, cebolla y jugo de limón.",
+            beneficio: "Excelente aporte de potasio y fibra con cero sodio añadido."
+          }
+        ]
+      },
+      istmo: {
+        nombre: "Istmo",
+        alimentos: [
+          "Pescado fresco local (robalo, lisa, huachinango)",
+          "Hierba santa (acuyo), albahaca, cilantro y limón",
+          "Nopal, rábano, jitomate y aguacate",
+          "Frijol negro de la olla"
+        ],
+        evitar: [
+          "Camarón seco y pescado salado (altísimo contenido de sodio)",
+          "Queso seco salado y garnachas fritas",
+          "Totopos fritos con sal"
+        ],
+        recetas: [
+          {
+            titulo: "Pescado Fresco Empapelado en Hoja Santa",
+            ingredientes: "1 filete de pescado fresco (150 g), 2 hojas grandes de hierba santa, rodajas de jitomate, cebolla morada, tiras de chile verde, ajo y limón.",
+            pasos: "Coloca el pescado sobre las hojas de hierba santa, cubre con verduras, ajo y limón; envuelve bien y cocina en comal tapado por 14 minutos.",
+            beneficio: "La hoja santa aromatiza intensamente el pescado, permitiendo disfrutarlo sin sal."
+          },
+          {
+            titulo: "Salpicón de Pescado Desmenuzado con Nopal y Rábano",
+            ingredientes: "120 g de pescado blanco cocido al vapor y desmenuzado, 1 taza de nopal cocido en tiras, 3 rábanos rebanados, jitomate, cilantro, limón y aguacate.",
+            pasos: "Mezcla todos los ingredientes en frío y adereza con abundante jugo de limón.",
+            beneficio: "Platillo fresco, ligero y seguro para cuidar la presión arterial."
+          }
+        ]
+      },
+      costa: {
+        nombre: "Costa",
+        alimentos: [
+          "Pescado fresco (pargo, dorado, atún fresco)",
+          "Chaya, chipilín y verdolagas",
+          "Pepino, limón, jitomate y aguacate",
+          "Papaya o melón (en porción medida de 1 taza)"
+        ],
+        evitar: [
+          "Cocadas, dulces de tamarindo y aguas frescas endulzadas",
+          "Mariscos capeados, fritos o muy salados",
+          "Plátano macho frito"
+        ],
+        recetas: [
+          {
+            titulo: "Caldo Corto de Pescado Costeño con Chipilín",
+            ingredientes: "150 g de pescado fresco, 1 taza de hojas de chipilín limpias, 2 jitomates, ajo, cebolla, 1/2 calabacita y jugo de limón.",
+            pasos: "Hierve el jitomate licuado con ajo y cebolla; agrega la calabacita y el chipilín 5 minutos y al final el pescado durante 7 minutos.",
+            beneficio: "Aporta hierro, calcio y potasio sin elevar la presión ni el azúcar."
+          },
+          {
+            titulo: "Huevo Revuelto con Hoja de Chaya Cocida",
+            ingredientes: "2 huevos, 1 taza de hoja de chaya picada (previamente hervida 5 minutos), 1/2 jitomate, cebolla y 1 tortilla de maíz.",
+            pasos: "Hierve la chaya 5 minutos y escúrrela bien; sofríe con jitomate y cebolla y agrega los huevos batidos hasta cocer.",
+            beneficio: "Desayuno proteico que mantiene estable la glucosa durante toda la mañana."
+          }
+        ]
+      },
+      papaloapan: {
+        nombre: "Cuenca del Papaloapan",
+        alimentos: [
+          "Hoja de chaya, acuyo (hierba santa) y quelites",
+          "Mojarra o robalo fresco",
+          "Chayote, ejotes y calabaza",
+          "Frijol negro y lentejas"
+        ],
+        evitar: [
+          "Jugos naturales concentrados de piña o naranja",
+          "Chicharrón, carnitas y carnes ahumadas",
+          "Tamales con exceso de manteca"
+        ],
+        recetas: [
+          {
+            titulo: "Torta de Huevo en Hoja de Acuyo con Salsa Verde",
+            ingredientes: "2 hojas grandes de acuyo, 2 huevos, 3 tomatillos asados, 1 chile verde, ajo y 1/2 taza de frijoles de la olla.",
+            pasos: "Pon las hojas en comal tibio, vierte los huevos encima, dobla formando un paquete y cocina a fuego bajo; baña con salsa verde sin sal.",
+            beneficio: "Cocinada sin grasa ni sal añadida; protege el corazón y controla la glucosa."
+          },
+          {
+            titulo: "Mojarra al Vapor con Chayote y Ejotes",
+            ingredientes: "1 mojarra fresca limpia, 1/2 chayote en tiras, 1/2 taza de ejotes, ajo picado, pimienta y jugo de limón.",
+            pasos: "Sazona la mojarra con ajo, pimienta y limón; cocina al vapor junto con las verduras durante 16 minutos.",
+            beneficio: "Proteína magra acompañada de verduras de bajo índice glucémico."
+          }
+        ]
+      },
+      canada: {
+        nombre: "Cañada",
+        alimentos: [
+          "Nopal, xoconostle y vainas de guaje tierno",
+          "Verdolagas, quintoniles y flor de calabaza",
+          "Frijol bayo o negro cocido con epazote",
+          "Aguacate criollo y tomatillo verde"
+        ],
+        evitar: [
+          "Exceso de frutas muy maduras (mango, chicozapote, plátano)",
+          "Chiles rellenos capeados y fritos",
+          "Consomés en cubo y exceso de sal"
+        ],
+        recetas: [
+          {
+            titulo: "Verdolagas en Salsa Verde con Frijol Bayo",
+            ingredientes: "2 tazas de verdolagas limpias, 1/2 taza de frijol bayo cocido, 4 tomatillos verdes, ajo, cilantro y 1 chile verde.",
+            pasos: "Hierve y licúa los tomatillos con ajo y cilantro; cocina ahí las verdolagas y los frijoles durante 8 minutos.",
+            beneficio: "Las verdolagas aportan omega-3 vegetal y potasio para proteger la salud cardiovascular."
+          },
+          {
+            titulo: "Ensalada Fresca de Nopal con Guaje Tierno",
+            ingredientes: "1 taza de nopal cocido en cuadritos, 2 cucharadas de semillas de guaje tierno, jitomate, cebolla morada, limón y 1/4 de aguacate.",
+            pasos: "Mezcla los ingredientes y adereza con jugo de limón y cilantro fresco.",
+            beneficio: "Alta densidad de fibra que mejora la sensibilidad a la insulina."
+          }
+        ]
+      },
+      sierra_norte: {
+        nombre: "Sierra Norte (Juárez)",
+        alimentos: [
+          "Hongos silvestres comestibles (setas)",
+          "Berros, quelites de montaña y guía de chayote",
+          "Trucha fresca local",
+          "Frijol de olla, habas y manzana criolla"
+        ],
+        evitar: [
+          "Carnes curadas o ahumadas saladas",
+          "Atole endulzado con panela o azúcar",
+          "Pan dulce de serranía en exceso"
+        ],
+        recetas: [
+          {
+            titulo: "Caldo Serrano de Hongos con Epazote",
+            ingredientes: "2 tazas de setas u hongos limpios, 2 jitomates asados, 1 chile guajillo hidratado sin semillas, ajo y 1 rama de epazote.",
+            pasos: "Licúa jitomate, chile y ajo; hierve 8 minutos y agrega los hongos y el epazote por 10 minutos más.",
+            beneficio: "Aporta textura carnosa y proteína vegetal sin grasa ni sodio."
+          },
+          {
+            titulo: "Trucha Asada con Ensalada de Berros y Manzana",
+            ingredientes: "1 filete de trucha fresca (150 g), 1 taza de berros limpios, 1/2 manzana criolla en láminas delgadas con cáscara y limón.",
+            pasos: "Asa la trucha con ajo y limón 4 minutos por lado; sirve acompañada de los berros y la manzana.",
+            beneficio: "Grasas saludables cardioprotectoras y minerales que ayudan a regular la presión."
+          }
+        ]
+      },
+      sierra_sur: {
+        nombre: "Sierra Sur",
+        alimentos: [
+          "Chepil, hierba mora y verdolagas",
+          "Nopal, ejotes y chilacayote",
+          "Frijol negro de la olla y huevo de rancho",
+          "Aguacate y semillas de calabaza sin sal"
+        ],
+        evitar: [
+          "Tasajo salado, chorizo y chicharrón",
+          "Refrescos y café con exceso de panela o azúcar",
+          "Tamales fritos y exceso de tortilla"
+        ],
+        recetas: [
+          {
+            titulo: "Caldillo de Hierba Mora y Chepil con Huevo",
+            ingredientes: "1 taza de hierba mora, 1/2 taza de chepil, 2 jitomates maduros, ajo, cebolla y 2 huevos de rancho.",
+            pasos: "Hierve el jitomate licuado con las hierbas durante 5 minutos; rompe los huevos dentro del caldillo y tapa 4 minutos hasta cuajar.",
+            beneficio: "Platillo económico con ingredientes locales rico en minerales antihipertensivos."
+          },
+          {
+            titulo: "Ejotes y Nopales Guisados en Jitomate Criollo",
+            ingredientes: "1 taza de ejotes picados, 1 taza de nopales picados, 2 jitomates, cebolla, cilantro y 1/2 taza de frijol negro cocido.",
+            pasos: "Cuece los ejotes y nopales; guisa con jitomate y cilantro y sirve acompañado de frijoles y 1 tortilla de maíz.",
+            beneficio: "Fibra soluble que evita subidas bruscas de azúcar después de comer."
+          }
+        ]
+      }
+    };
+
+    const GUIAS_CLINICAS = {
+      diabetes: [
+        "Empieza tu comida con las verduras (quelites, nopales, ensalada) antes que la tortilla o el frijol.",
+        "Limita la tortilla de maíz a 1 o 2 piezas por comida; no la combines con arroz, pan ni atole.",
+        "Come la fruta entera y con cáscara, nunca en jugos o licuados."
+      ],
+      hipertension: [
+        "Elimina la sal de mesa y los consomés en cubo; sazona con hierba santa, epazote, chepil, ajo y limón.",
+        "Consume todos los días quelites, verdolagas, nopal, frijol o aguacate por su alto contenido de potasio.",
+        "Evita carnes secas saladas (tasajo, cecina, chito, camarón seco) y quesos muy salados."
+      ],
+      ambas: [
+        "Aplica el plato saludable: 50% verduras locales, 25% proteína magra (pescado, huevo, frijol) y 25% cereal (1 a 2 tortillas).",
+        "Cocina 100 % sin sal añadida aprovechando las hierbas aromáticas oaxaqueñas.",
+        "Evita refrescos, jugos, pan dulce, alimentos fritos y carnes secas saladas."
+      ]
+    };
+
+    function mostrarResultados() {
+      const nombreInput = document.getElementById("nom").value.trim();
+      const nombre = nombreInput !== "" ? nombreInput : "Amigo(a)";
+      const condicionKey = document.getElementById("con").value;
+      const regionKey = document.getElementById("reg").value;
+
+      const region = DATOS_OAXACA[regionKey];
+      const nombresCondicion = {
+        diabetes: "Diabetes",
+        hipertension: "Hipertensión",
+        ambas: "Diabetes e Hipertensión"
+      };
+
+      const contenedorRes = document.getElementById("res");
+      contenedorRes.style.display = "block";
+
+      contenedorRes.innerHTML = `
+        <h2>Hola, ${nombre}</h2>
+        <p>
+          <span class="etiqueta">Región: ${region.nombre}</span>
+          <span class="etiqueta">Diagnóstico: ${nombresCondicion[condicionKey]}</span>
+        </p>
+
+        <div class="grid-2">
+          <div class="caja-verde">
+            <h3>Alimentos disponibles en tu región</h3>
+            <ul>
+              ${region.alimentos.map(item => `<li>${item}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="caja-verde">
+            <h3>Reglas clave para tu salud</h3>
+            <ul>
+              ${GUIAS_CLINICAS[condicionKey].map(item => `<li>${item}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+
+        <div class="caja-alerta">
+          <h3>Alimentos tradicionales a moderar o evitar</h3>
+          <ul>
+            ${region.evitar.map(item => `<li>${item}</li>`).join("")}
+          </ul>
+        </div>
+
+        <h3 style="margin-top: 1.5rem;">Recetas saludables recomendadas para ${region.nombre}</h3>
+        <div class="grid-2">
+          ${region.recetas.map(receta => `
+            <div class="receta">
+              <h4>${receta.titulo}</h4>
+              <p><strong>Ingredientes:</strong> ${receta.ingredientes}</p>
+              <p><strong>Preparación:</strong> ${receta.pasos}</p>
+              <div class="beneficio"><strong>Por qué te ayuda:</strong> ${receta.beneficio}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      contenedorRes.scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("btn-generar").addEventListener("click", mostrarResultados);
+  </script>
+</body>
+</html>
