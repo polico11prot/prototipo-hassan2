@@ -45,6 +45,12 @@ button.secondary{background:#f9eef1;color:var(--vino);border:1px solid #ead2da}
 .recipe .warn{background:#fff8e8;border-left:4px solid #d99b52;padding:.7rem;margin:.6rem 0;font-size:.88rem}
 .recipe .download{margin-top:auto;padding-top:.6rem}
 .recipe .download button{width:100%;margin:0}
+.pdf-card{background:#fff;border:1px solid var(--borde);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pdf-card img{display:block;width:100%;height:210px;object-fit:contain;background:#f2eef0;padding:.5rem}
+.pdf-card .pdf-info{padding:1rem;display:flex;flex-direction:column;gap:.65rem;flex:1}
+.pdf-card h3{color:var(--vino);margin:0;font-size:1.08rem}
+.pdf-card .actions{margin-top:auto}
+.pdf-card .actions a{flex:1 1 120px}
 .note{background:#fff8f7;border-left:4px solid #b84a39;padding:.9rem;border-radius:6px;margin:.8rem 0}
 .good{background:#f4fbf8;border-left:4px solid var(--verde);padding:.9rem;border-radius:6px}
 .kpi{font-size:1.35rem;font-weight:800;color:var(--vino2)}
@@ -104,6 +110,23 @@ hr{border:0;border-top:1px solid var(--borde);margin:1rem 0}
   <h3>Recetas del catálogo</h3>
   <p class="help" id="explicacion"></p>
   <div id="recetas" class="cards"></div>
+</section>
+
+<section class="panel" id="recetarios-originales">
+  <h2>Recetarios originales en PDF</h2>
+  <p>Consulta o descarga los documentos completos tal como fueron recibidos. Se conservan sin modificar; las portadas que aparecen aquí son vistas previas de la primera página.</p>
+  <div class="cards">
+    <article class="pdf-card"><img src="recetario-cancer-portada.jpg" alt="Portada del recetario de cáncer"><div class="pdf-info"><h3>Recetario para cáncer</h3><p class="help">Documento PDF original.</p><div class="actions"><a class="btn" href="recetario-cancer.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="recetario-cancer.pdf" download>Descargar</a></div></div></article>
+    <article class="pdf-card"><img src="recetario-sin-condicion-portada.jpg" alt="Portada del recetario sin condición"><div class="pdf-info"><h3>Recetario sin condición de salud</h3><p class="help">Documento PDF original.</p><div class="actions"><a class="btn" href="recetario-sin-condicion.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="recetario-sin-condicion.pdf" download>Descargar</a></div></div></article>
+    <article class="pdf-card"><img src="recetario-problemas-intestinales-portada.jpg" alt="Portada del recetario de problemas intestinales"><div class="pdf-info"><h3>Recetario de problemas intestinales</h3><p class="help">Documento PDF original.</p><div class="actions"><a class="btn" href="recetario-problemas-intestinales.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="recetario-problemas-intestinales.pdf" download>Descargar</a></div></div></article>
+    <article class="pdf-card"><img src="recetario-tiroides-portada.jpg" alt="Portada del recetario de tiroides"><div class="pdf-info"><h3>Recetario de tiroides</h3><p class="help">Documento PDF original.</p><div class="actions"><a class="btn" href="recetario-tiroides.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="recetario-tiroides.pdf" download>Descargar</a></div></div></article>
+    <article class="pdf-card"><img src="recetario-celiaquia-portada.jpg" alt="Portada del recetario de celiaquía"><div class="pdf-info"><h3>Recetario de enfermedad celíaca</h3><p class="help">Documento PDF original.</p><div class="actions"><a class="btn" href="recetario-celiaquia.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="recetario-celiaquia.pdf" download>Descargar</a></div></div></article>
+    <article class="pdf-card"><img src="recetario-obesidad-portada.jpg" alt="Portada del recetario de obesidad"><div class="pdf-info"><h3>Recetario de obesidad</h3><p class="help">Documento PDF original.</p><div class="actions"><a class="btn" href="recetario-obesidad.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="recetario-obesidad.pdf" download>Descargar</a></div></div></article>
+    <article class="pdf-card"><img src="recetario-enfermedad-renal-portada.jpg" alt="Portada del recetario de enfermedad renal"><div class="pdf-info"><h3>Recetario de enfermedad renal</h3><p class="help">Documento PDF original.</p><div class="actions"><a class="btn" href="recetario-enfermedad-renal.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="recetario-enfermedad-renal.pdf" download>Descargar</a></div></div></article>
+    <article class="pdf-card"><img src="recetario-hipertension-portada.jpg" alt="Portada del recetario de hipertensión"><div class="pdf-info"><h3>Recetario de hipertensión</h3><p class="help">Documento PDF original.</p><div class="actions"><a class="btn" href="recetario-hipertension.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="recetario-hipertension.pdf" download>Descargar</a></div></div></article>
+    <article class="pdf-card"><img src="recetario-cirrosis-hepatica-portada.jpg" alt="Portada del recetario de cirrosis"><div class="pdf-info"><h3>Recetario de cirrosis hepática</h3><p class="help">Documento PDF original.</p><div class="actions"><a class="btn" href="recetario-cirrosis-hepatica.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="recetario-cirrosis-hepatica.pdf" download>Descargar</a></div></div></article>
+    <article class="pdf-card"><img src="recetario-diabetes-portada.jpg" alt="Portada del recetario de diabetes"><div class="pdf-info"><h3>Recetario de diabetes</h3><p class="help">Documento PDF original.</p><div class="actions"><a class="btn" href="recetario-diabetes.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="recetario-diabetes.pdf" download>Descargar</a></div></div></article>
+  </div>
 </section>
 
 <section class="panel">
